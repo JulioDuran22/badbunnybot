@@ -1,4 +1,7 @@
 //Base 100% Editable creditos a sethgx9
+// Cargar variables de entorno
+require('dotenv').config();
+
 
 
 
@@ -96,7 +99,16 @@ if (horap >= '01' && horap <= '05') {
 
 
  //Configuraciones 
-var { creador, owner, Bot, JpgBot, API_KEY_NAUFRA } = require("./settings/settings.json");        
+ const { creador, owner, Bot, JpgBot, API_KEY_NAUFRA: API_KEY_FROM_JSON } = require("./settings/settings.json");
+
+ // Usa .env primero; si no existe, intenta el JSON (mientras migras)
+ const API_KEY_NAUFRA = process.env.API_KEY_NAUFRA || (
+   API_KEY_FROM_JSON && API_KEY_FROM_JSON !== "CAMBIA_EN_.ENV" ? API_KEY_FROM_JSON : undefined
+ );
+ 
+ if (!API_KEY_NAUFRA) {
+   console.warn("⚠️  API_KEY_NAUFRA no está configurada. Define API_KEY_NAUFRA en tu .env.");
+ }      
 const prefixo = ['!','#','/'];// @ Prefijos
 
 

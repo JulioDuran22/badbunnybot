@@ -9,6 +9,8 @@ auth/
 # Archivos de sistema
 .DS_Store
 Thumbs.db
+.env
+
 
 # Dependencias
 node_modules/
