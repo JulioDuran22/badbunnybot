@@ -27,7 +27,7 @@ const util = require("util")
 const speed = require("performance-now");
 const mimetype = require('mime-types')
 const { exec, spawn, execSync } = require("child_process")
-let phoneNumber = "5199999999"; // cambiar número
+let phoneNumber = "573224770981"; // cambiar número
 const axios = require("axios")
  const ffmpeg = require('fluent-ffmpeg')
  
@@ -97,7 +97,7 @@ if (horap >= '01' && horap <= '05') {
 
  //Configuraciones 
 var { creador, owner, Bot, JpgBot, API_KEY_NAUFRA } = require("./settings/settings.json");        
-const prefixo = ['#','/','•','.','!','?','*']// @ Prefijos
+const prefixo = ['!','#','/'];// @ Prefijos
 
 
 
@@ -208,16 +208,16 @@ const sol = `
 *✧༺ 𝑩𝒊𝒆𝒏𝒗𝒆𝒏𝒊𝒅𝒐/𝒂 ✦༻✧*
 
 💌 「 Hola @${num.split('@')[0]} 🌟 y bienvenido/a al reino de *${grup}* 」
-🥂 Que tu estancia esté llena de risas, buena charla 🗨 y alguna que otra copa de hidromiel 🍯🍺
 
-📜 Recuerda echarle un ojo a nuestras reglas para no invocar a los dragones 🐉🔥
+
+📜 Recuerda echarle un ojo a nuestras reglas 📜
  
 『 👥 Miembros actuales: ${mem} 』
 ✦━─⌬༓༒༓⌬─━✦
 `
 
 await sock.sendMessage(anu.id, {
-  image: { url: "https://i.ibb.co/HDf3hw9J/20250702-214923.jpg" },
+  image: { url: "" },
   caption: sol,
   mentions: [num]  // 👈 Aquí haces la mención real
 })
@@ -235,7 +235,7 @@ if (anu.action == 'promote') {
 
 ✦━─┈༓༒༓┈─━✦
 `
-  await sock.sendMessage(anu.id,{image : { url : "https://i.postimg.cc/0ygy14nq/20251017-152852.jpg" }, caption : teks})
+  await sock.sendMessage(anu.id,{image : { url : "https://i.pinimg.com/736x/51/dc/09/51dc098f88f2f36e3beb73ea2abdd3b4.jpg" }, caption : teks})
     }
 
 } 
@@ -279,29 +279,52 @@ enviar(`${sla} Número existente en WhatsApp con  id: ${result.jid}`)
 }
     
 // Constantes is
- const isGroup = info.key.remoteJid.endsWith('@g.us')
-const sender = isGroup ? info.key.participant: from
+const isGroup = info.key.remoteJid.endsWith('@g.us')
+const sender = isGroup ? info.key.participant : from
 const groupMetadata = isGroup ? await sock.groupMetadata(from) : ''
 const groupName = isGroup ? groupMetadata.subject : ''
 const groupDesc = isGroup ? groupMetadata.desc : ''
-const groupMembers = isGroup ? groupMetadata.participants || [] : [];
+const groupMembers = isGroup ? groupMetadata.participants || [] : []
 const nome = info.pushName ? info.pushName : ''
-const groupAdmins = groupMembers.filter(p => p.admin);
-const Sadm = isGroup ? getGroupAdmins(groupAdmins) :''
-const messagesC = pes.slice(0).trim().split(/ +/).shift().toLowerCase()
-const args = body.trim().split(/ +/).slice(1)
+const groupAdmins = groupMembers.filter(p => p.admin)
+const Sadm = isGroup ? getGroupAdmins(groupAdmins) : ''
+
+// ⛔️ ELIMINA estas líneas antiguas (ya no las uses):
+// const messagesC = pes.slice(0).trim().split(/ +/).shift().toLowerCase()
+// const args = body.trim().split(/ +/).slice(1)
+// const q = args.join(' ')
+// const text = args.join(' ')
+// const isCmd = body.startsWith(prefixo)
+
+// --- MULTIPREFIJO (prefijos obligatorios: !, # y /) ---
+const removeAccents = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+
+const lowerBudy = (budy || '').toLowerCase()
+const prefixes = (Array.isArray(prefixo) ? prefixo : []).map(p => p.toLowerCase())
+
+// ¿El mensaje inicia con alguno de los prefijos permitidos?
+const usedPrefix = prefixes.find(p => lowerBudy.startsWith(p))
+const hasPrefix = Boolean(usedPrefix)
+
+// Si NO hay prefijo -> no procesar nada
+if (!hasPrefix) return
+
+// Texto después del prefijo
+const afterPrefix = lowerBudy.slice(usedPrefix.length).trim()
+if (!afterPrefix.length) return
+
+// Separar comando y argumentos
+const parts = afterPrefix.split(/\s+/)
+const comando = removeAccents(parts[0])   // nombre del comando (sin acentos)
+const args = parts.slice(1)               // argumentos en array
 const q = args.join(' ')
-const text = args.join(' ')
-const isCmd = body.startsWith(prefixo)
-              
-  // MULTIPREFIJO 
-const removeAccents = (str) => str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-const prefixes = prefixo ? prefixo.map(prefix => prefix.toLowerCase()) : [];
-const lowerBudy = budy.toLowerCase();
-const hasPrefix = prefixes.some(prefix => lowerBudy.startsWith(prefix));
-const commandArgs = hasPrefix ? lowerBudy.slice(prefixes.find(prefix => lowerBudy.startsWith(prefix)).length).trim().split(' ') : lowerBudy.trim().split(' ');
-const comando = removeAccents(commandArgs[0]);
-  // MULTIPREFIJO
+const text = q
+const isCmd = true
+
+// Compatibilidad con código que usaba messagesC
+const messagesC = comando
+// --- FIN MULTIPREFIJO ---
+
 const mentions = (teks, memberr, id) => {
 (id == null || id == undefined || id == false) ? sock.sendMessage(from, {text: teks.trim(), mentions: memberr}) : sock.sendMessage(from, {text: teks.trim(), mentions: memberr})}
 const quoted = info.quoted ? info.quoted : info
