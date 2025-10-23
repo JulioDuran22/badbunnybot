@@ -6,7 +6,7 @@ const time = moment.tz('America/Lima').format('DD/MM HH:mm:ss')
 
 let Nreg = JSON.parse(fs.readFileSync('./settings/Grupo/Json/registros.json'));
 const registro = JSON.parse(fs.readFileSync('./settings/Grupo/Json/registros.json'))
-
+//qw
 ///// REGISTRO
 const AddReg = (sender, nombre) => {
   const obj = {

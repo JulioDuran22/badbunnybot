@@ -1,0 +1,19 @@
+# Archivos de configuración privada
+.env
+
+# Sesiones de WhatsApp
+session/
+sessions/
+auth/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Dependencias
+node_modules/
+
+# Archivos temporales y logs
+*.log
+tmp/
+temp/
