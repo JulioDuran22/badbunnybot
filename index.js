@@ -1,6 +1,6 @@
-//Base 100% Editable creditos a Naufrabot 
+//Base 100% Editable creditos a sethgx9
 
-//Página oficial naufrabot.com
+
 
 //Sígueme en todas mis redes para estar informados con las novedades de la base 
 
@@ -36,7 +36,7 @@ const chalk = require('chalk')
 const color = (text, color) => { return !color ? chalk.green(text) : chalk.keyword(color)(text) };
  
  //baner
-const banner = cfonts.render("Naufra| Bot| Base", {
+const banner = cfonts.render("SETHGX9 | Bot", {
   font: 'pallet',
   align: 'center',
   gradient: ["green","blue"]
@@ -119,7 +119,7 @@ return admins
 async function startProo() {
   console.clear();
   console.log(banner.string);
-  console.log(chalk.cyanBright("🔥 NaufraBot Base"));
+  console.log(chalk.cyanBright("🔥 BadBunny Base"));
 
   // Estado de sesión
   const { state, saveCreds } = await useMultiFileAuthState("./session");
@@ -789,23 +789,23 @@ enviar(`💫 ¿𝙌𝙪𝙞𝙚𝙧𝙚𝙨 𝙪𝙣 𝙗𝙤𝙩 𝙘𝙤𝙢�
 
 *_________👑 𝘾𝙊𝙉𝙏𝙍𝘼𝙏𝙀 👑__________*
 [🔥] *Puedes contratar el bot directamente desde nuestra pagina web oficial*👇
-[💬] https://naufrabot.com/`);
+[💬] https://www.youtube.com/@JADTechOficial/`);
 break
 
 case 'grupos':
 case 'grupo':
 enviar(`🧩 𝙂𝙍𝙐𝙋𝙊 𝙊𝙁𝙄𝘾𝙄𝘼𝙇 𝙋𝘼𝙍𝘼 𝙐𝙎𝘼𝙍 𝙐𝙉 𝘽𝙊𝙏 𝘼𝘾𝙏𝙄𝙑𝙊 24/7 👇
 
-➫https://chat.whatsapp.com/Jd7WKQBsAhkCG4k1SPxK7r?mode=ac_t`);
+➫Modulo en desarrollo`);
 break
 
 case 'serdueño':
 case 'sercreador':
 case 'owner':
 case 'serowner':
-enviar(`*🧩 Mira el siguiente vídeo donde te enseño cómo convertirte en dueño del bot y usar los comandos de owner 👇*
+enviar(`*🧩 Canal del creador 👇*
 
-➫https://youtu.be/LugjBfJEoiQ?si=Z-qaGhjNdC-p3fGS`);
+➫https://www.youtube.com/@JADTechOficial`);
 break
 
 case 'canal':
@@ -817,19 +817,13 @@ enviar(`𝘾𝙖𝙣𝙖𝙡𝙚𝙨 𝙤𝙛𝙞𝙘𝙞𝙖𝙡𝙚𝙨 𝙥�
 🌐𝘼𝙘𝙩𝙪𝙖𝙡𝙞𝙯𝙖𝙘𝙞𝙤𝙣𝙚𝙨 𝙨𝙤𝙗𝙧𝙚 𝙚𝙡 𝙗𝙤𝙩
 
 *➫ YouTube* 
-https://youtube.com/@naufrazapp_bots?si=Ie89Ben9B1Mn-jOU
-
-*➫ Sitio web*
-https://naufrabot.com/
+https://www.youtube.com/@JADTechOficial
 
 *➫ Instagram*
-https://www.instagram.com/naufrabot_official?igsh=cXFwemd0b213dWl1
+https://www.instagram.com/julio_duran_22?igsh=NG5vbHUzbWptZTU=
 
 *➫ Tik tok*
-https://www.tiktok.com/@naufra.zapp?_t=8lMjEw7d9SX&_r=1
-
-*➫ WhatsApp*
-https://whatsapp.com/channel/0029Vaz3WoQ6RGJPJQcMXQ14
+https://www.tiktok.com/@sethgx9?_t=ZS-90nFtDRoNjJ&_r=1
 `)
 break
 
@@ -840,9 +834,7 @@ case 'serbot':
     try {
         const moneybot = `𝗣𝗲𝗻𝘀𝗮𝘀𝘁𝗲 𝗾𝘂𝗲 𝘁𝗲 𝗴𝗲𝗻𝗲𝗿𝗮𝗿𝗶𝗮 𝗲𝗹 𝗖𝗼𝗱𝗶𝗴𝗼 𝗤𝗥, ¿𝗩𝗲𝗿𝗱𝗮𝗱? 😂
 
-𝗟𝗮𝗺𝗲𝗻𝘁𝗮𝗯𝗹𝗲𝗺𝗲𝗻𝘁𝗲, *𝗲𝗻 𝗲𝘀𝘁𝗲 𝗯𝗼𝘁 𝗻𝗼 𝗽𝘂𝗲𝗱𝗲𝘀 𝘀𝗲𝗿 𝘀𝘂𝗯 𝗯𝗼𝘁* 𝗽𝗼𝗿𝗾𝘂𝗲 𝗲𝘀𝗼 𝗰𝗼𝗺𝗽𝗿𝗼𝗺𝗲𝘁𝗲 𝗹𝗼𝘀 𝗿𝗲𝗰𝘂𝗲𝗿𝘀𝗼𝘀 𝗱𝗲𝗹 𝘀𝗲𝗿𝘃𝗶𝗱𝗼𝗿 𝘆 𝗹𝗼 𝗵𝗮𝗰𝗲 𝗺𝗮𝘀 𝗹𝗲𝗻𝘁𝗼.  
-𝗦𝗶 𝗿𝗲𝗮𝗹𝗺𝗲𝗻𝘁𝗲 𝗾𝘂𝗲𝗿𝗲𝘀 𝘀𝗲𝗿 𝘀𝘂𝗯 𝗯𝗼𝘁, 𝗽𝘂𝗲𝗱𝗲𝘀 𝗼𝗯𝘁𝗲𝗻𝗲𝗿 𝗺𝗮𝘀 𝗶𝗻𝗳𝗼𝗿𝗺𝗮𝗰𝗶𝗼𝗻 𝗲𝗻 𝗻𝘂𝗲𝘀𝘁𝗿𝗮 𝗽𝗮𝗴𝗶𝗻𝗮 𝘄𝗲𝗯:  
-🔗 https://naufrabot.com/subbots/`;
+𝗟𝗮𝗺𝗲𝗻𝘁𝗮𝗯𝗹𝗲𝗺𝗲𝗻𝘁𝗲, *𝗲𝗻 𝗲𝘀𝘁𝗲 𝗯𝗼𝘁 𝗻𝗼 𝗽𝘂𝗲𝗱𝗲𝘀 𝘀𝗲𝗿 𝘀𝘂𝗯 𝗯𝗼𝘁*`;
 
         // Enviar el mensaje final
         await enviar(moneybot);
@@ -1067,12 +1059,12 @@ if(boij2){
 enviar(`Creando tu sticker supere un poco ❤️`)
 var pack = `
 👑 Dueño 👑
- ✅Naufra
+ ✅SETHGX9
 ⭐𝐂𝐫𝐞𝐚𝐝𝐨 𝐩𝐨𝐫 :
  ${pushname} `
 var author2 = ` 
 🤖 𝐁𝐨𝐭 🤖
- ⃟NaufraBot
+ ⃟BadBunny
 💐 𝐆𝐫𝐮𝐩𝐨💐
 ${groupName} `
 owgi = await getFileBuffer(boij2, 'image')
@@ -1084,12 +1076,12 @@ await delkoin(sender,1)
 enviar(`Creando tu Sticker ${pushname}`)
 var pack = `
 👑 Dueño 👑
- ✅Naufra
+ ✅SETHGX9
 ⭐𝐂𝐫𝐞𝐚𝐝𝐨 𝐩𝐨𝐫 :
  ${pushname} `
 var author2 = ` 
 🤖 𝐁𝐨𝐭 🤖
- ⃟NaufraBot
+ ⃟BadBunny
 💐 𝐆𝐫𝐮𝐩𝐨💐
 ${groupName} `
 owgi = await getFileBuffer(boij, 'video')
@@ -1212,7 +1204,7 @@ case 'nik': case 'nic':
 case 'generarnick': case 'nick':
 
 try {
-if(!q.trim()) return enviar(`Escriba su nombre para enviar con letras especiales, Ejemplo: !nick NaufraBot`);
+if(!q.trim()) return enviar(`Escriba su nombre para enviar con letras especiales, Ejemplo: !nick BadBunnyBot`);
 ABC = await fetchJson(`https://api.bronxyshost.com.br/api-bronxys/gerar_nick?nick=${encodeURI(q)}&apikey=${API_KEY_NAUFRA}`)
 AB = `*🗒️Lista a base de su nombre,* Escoja la mejor fuente que desea utilizar:\n\n`;
 for ( i of ABC) {
