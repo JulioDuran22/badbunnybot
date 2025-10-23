@@ -8,8 +8,8 @@ return `
 │❐  ꦿ𝙋𝙍𝙀𝙁𝙄𝙅𝙊 : 𝐌𝐮𝐥𝐭𝐢𝐩𝐫𝐞𝐟𝐢𝐣𝐨
 │❐  ꦿ𝙂𝙍𝙐𝙋𝙊 : ${groupName}
 ┃╭───────────────❍
-┃│❍canal de youtube SETHGX9 👇
-┃│https://youtube.com/@jadtechoficial?si=3U0T_eLAyZc90j1N
+┃│❍CREADOR SETHGX9 👇
+┃│+573212042172
 ┃╰───────────────❍
 ╰━━━━━─「✪」─━━━━━
 ✪  𝙇𝙄𝙎𝙏𝘼 𝘿𝙀 𝘾𝙊𝙈𝘼𝙉𝘿𝙊𝙎

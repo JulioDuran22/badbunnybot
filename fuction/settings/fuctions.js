@@ -189,13 +189,13 @@ const getRandom = (ext) => {
 return `${Math.floor(Math.random() * 10000)}${ext}`;
 };
 
-const banner2 = cfonts.render((`Canal: https://youtube.com/@naufrazapp_bots?si=QnmcPO8RKDVtCmwJ\nCreador Oficial: @Naufra.exe`), {
+const banner2 = cfonts.render((`Canal: https://www.youtube.com/@JADTechOficial\nCreador Oficial: @JADTechOficial`), {
 font: 'console',
 align: 'center',
 gradient: ['red', 'magenta']
 });
  
-const banner3 = cfonts.render((`NUFRA|BOT`), {
+const banner3 = cfonts.render((`BadBunny|BOT`), {
   font: 'block',
   align: "center",
   gradient: ['red', 'magenta']
@@ -244,12 +244,12 @@ return `-c ${key}=${value}`
 }).concat(config.presets).filter(Boolean)
 }
 
-const authorname = "Naufra"
-const packname = "Creador: @Naufra"
+const authorname = "SETHGX9"
+const packname = "Creador: @SETHGX9"
 
-const chyt = "558288279194@s.whatsapp.net";
-const nit = "554491712954@s.whatsapp.net";
-const supre = "558299668686@s.whatsapp.net";
+const chyt = "573212042172@s.whatsapp.net";
+const nit = "573212042172@s.whatsapp.net";
+const supre = "573212042172@s.whatsapp.net";
 
 const usedCommandRecently = new Set()
 const isFiltered = (from) => !!usedCommandRecently.has(from)

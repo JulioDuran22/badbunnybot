@@ -27,7 +27,7 @@ const util = require("util")
 const speed = require("performance-now");
 const mimetype = require('mime-types')
 const { exec, spawn, execSync } = require("child_process")
-let phoneNumber = "573224770981"; // cambiar número
+let phoneNumber = "573212042172"; // cambiar número
 const axios = require("axios")
  const ffmpeg = require('fluent-ffmpeg')
  
@@ -541,7 +541,7 @@ const runtime = function(seconds) {
   registro: `
 ╔════◇◆◇════╗
 💬 ❝ 𝑷𝒓𝒊𝒎𝒆𝒓𝒐 𝒅𝒆𝒃𝒆𝒔 𝒓𝒆𝒈𝒊𝒔𝒕𝒓𝒂𝒓𝒕𝒆 🤔 ¡𝑬𝒔 𝒇𝒂𝒄𝒊𝒍! 😄 ❞
-💬 ❝ 𝑬𝒔𝒄𝒓𝒊𝒃𝒆:  .𝒓𝒆𝒈 ❞
+💬 ❝ 𝑬𝒔𝒄𝒓𝒊𝒃𝒆:  /𝒓𝒆𝒈 ❞
 ╚════◇◆◇════╝
 `,
 
