@@ -1,6 +1,6 @@
 //Base 100% Editable creditos a sethgx9
 // Cargar variables de entorno
-require('dotenv').config();
+
 
 
 
@@ -72,6 +72,7 @@ const { checkCasino,checkAttp,checkEmoji,checkEve, addClaimTraga, checkClaimTrag
 const Menu = require ('./settings/Bot/Js/menu.js')
 
  //configurar ggrupos
+const recluwelcom = JSON.parse(fs.readFileSync('./settings/Grupo/Json/recluwelcom.json'))
 const welkom = JSON.parse(fs.readFileSync('./settings/Grupo/Json/welkom.json')) 
 const antilink = JSON.parse(fs.readFileSync('./settings/Grupo/Json/antilink.json'))
 const bngp = JSON.parse(fs.readFileSync('./settings/Grupo/Json/grupo.json'))
@@ -101,14 +102,7 @@ if (horap >= '01' && horap <= '05') {
  //Configuraciones 
  const { creador, owner, Bot, JpgBot, API_KEY_NAUFRA: API_KEY_FROM_JSON } = require("./settings/settings.json");
 
- // Usa .env primero; si no existe, intenta el JSON (mientras migras)
- const API_KEY_NAUFRA = process.env.API_KEY_NAUFRA || (
-   API_KEY_FROM_JSON && API_KEY_FROM_JSON !== "CAMBIA_EN_.ENV" ? API_KEY_FROM_JSON : undefined
- );
- 
- if (!API_KEY_NAUFRA) {
-   console.warn("⚠️  API_KEY_NAUFRA no está configurada. Define API_KEY_NAUFRA en tu .env.");
- }      
+    
 const prefixo = ['!','#','/'];// @ Prefijos
 
 
@@ -199,6 +193,65 @@ async function startProo() {
   sock.ev.on("creds.update", saveCreds);
 
 
+// ======================================================
+// RECLUWELCOM (SEPARADO) - Ficha de reclutamiento al entrar
+// Requiere: const recluwelcom = [ /* JIDs de grupo */ ];
+// Opcional: cargar desde ./settings/Grupo/Json/recluwelcom.json
+// ======================================================
+
+sock.ev.on("group-participants.update", async (anu) => {
+  // Solo actúa si este grupo tiene activada la ficha
+  if (!recluwelcom || !recluwelcom.includes(anu.id)) return;
+
+  try {
+    const metadata = await sock.groupMetadata(anu.id);
+    const participants = anu.participants || [];
+
+    for (const jid of participants) {
+      if (anu.action === "add") {
+        const mention = `@${jid.split("@")[0]}`;
+
+        const ficha = `${mention}
+
+𝐅𝐈𝐂𝐇𝐀 𝐃𝐄 𝐑𝐄𝐂𝐋𝐔𝐓𝐀𝐌𝐈𝐄𝐍𝐓𝐎
+ㅤㅤㅤㅤㅤㅤㅤ𝐓𝐄𝐀𝐌 𝟒𝐄𝐕𝐄𝐑🦥
+
+🦥​𝘕𝘪𝘤𝘬 𝘥𝘦𝘭 𝘫𝘶𝘦𝘨𝘰 :
+
+🦥​𝘌𝘥𝘢𝘥:
+
+🦥​𝘛𝘶 𝘳𝘰𝘭 𝘱𝘳𝘪𝘯𝘤𝘪𝘱𝘢𝘭 𝘦𝘯 𝘦𝘭 𝘦𝘲𝘶𝘪𝘱𝘰
+ (𝘌𝘫: 𝘚𝘰𝘱𝘰𝘳𝘵𝘦, 𝘎𝘳𝘢𝘯𝘢𝘥𝘪𝘦𝘳 , 𝘐𝘎𝘓 - 𝘓1 - 𝘓2 )
+
+🦥​¿𝘛𝘪𝘦𝘮𝘱𝘰 𝘥𝘦 𝘥𝘪𝘴𝘱𝘰𝘯𝘪𝘣𝘪𝘭𝘪𝘥𝘢𝘥 ?
+ (𝘐𝘯𝘥𝘪𝘤𝘢 𝘭𝘰𝘴 𝘥𝘪𝘢𝘴 𝘺 𝘩𝘰𝘳𝘢𝘳𝘪𝘰𝘴 𝘢𝘱𝘳𝘰𝘹𝘪𝘮𝘢𝘥𝘰𝘴 𝘲𝘶𝘦 𝘱𝘶𝘦𝘢𝘴 𝘫𝘶𝘨𝘢𝘳 ):
+
+🦥​¿𝘛𝘪𝘦𝘯𝘦𝘴 𝘦𝘹𝘱𝘦𝘳𝘪𝘦𝘯𝘤𝘪𝘢 𝘫𝘶𝘨𝘢𝘯𝘥𝘰 𝘦𝘯 𝘮𝘢𝘱𝘢 𝘨𝘳𝘢𝘯𝘥𝘦 𝘺 𝘤𝘭𝘬 , 𝘦𝘵𝘤.?
+
+𝘜𝘯𝘢 𝘷𝘦𝘻 𝘳𝘦𝘴𝘱𝘰𝘯𝘥𝘪𝘥𝘢𝘴 𝘭𝘢𝘴 𝘱𝘳𝘦𝘨𝘶𝘯𝘵𝘢 𝘦𝘯𝘷𝘪𝘢 𝘵𝘶 𝘱𝘦𝘳𝘧𝘪𝘭 𝘥𝘦𝘭 𝘫𝘶𝘦𝘨𝘰 (𝘤𝘢𝘱𝘵𝘶𝘳𝘦.)`;
+
+        // Enviar como texto (mencionando a la persona)
+        await sock.sendMessage(anu.id, {
+          image: { 
+            url: "https://i.pinimg.com/736x/96/41/28/964128e25a7c5255f1a899ed2d4c419f.jpg" // <-- reemplaza por tu URL
+          },
+          text: ficha,
+          mentions: [jid],
+        });
+
+        /* Si prefieres enviarlo como CAPTION de una IMAGEN:
+        await sock.sendMessage(anu.id, {
+          image: { url: "https://ruta/a/tu/imagen.png" },
+          caption: ficha,
+          mentions: [jid],
+        });
+        */
+      }
+    }
+  } catch (e) {
+    console.log("Error (recluwelcom): %s", color(e, "red"));
+  }
+});
 
     
                // 𝙲𝙾𝙽𝙴𝚇𝙸𝙾𝙽 
@@ -380,7 +433,8 @@ const data = new Date().toLocaleDateString('PE', { ...options, day: '2-digit', m
 const hora = new Date().toLocaleTimeString('PE', options) 
 
            // Constantes if nuevas
-  const iswelkom = isGroup ? welkom.includes(from) : false
+const isreclu  = isGroup ? recluwelcom.includes(from) : false
+const iswelkom = isGroup ? welkom.includes(from) : false
 const isBanGp = isGroup ? bngp.includes(from) : false
 const isAntipv = Antipv.includes('activo')
 const isReg = checkOfReg(sender)
@@ -778,50 +832,6 @@ case 'botcompleto':
 case 'bot':
 enviar(`💫 ¿𝙌𝙪𝙞𝙚𝙧𝙚𝙨 𝙪𝙣 𝙗𝙤𝙩 𝙘𝙤𝙢𝙥𝙡𝙚𝙩𝙤 𝙘𝙤𝙣 𝙨𝙪𝙥𝙚𝙧 𝙁𝙪𝙣𝙘𝙞𝙤𝙣𝙚𝙨? 🤖
 
-*[💡]  ᴏɴʟɪɴᴇ 24/7*
-*[💡]  sᴏᴘᴏʀᴛᴇ 100% ᴅɪsᴘᴏɴɪʙʟᴇ*
-*[💡]  ᴏʀɢᴀɴɪᴄᴇ sᴜ ɢʀᴜᴘᴏ*
-*[💡]  ᴀᴅᴍɪɴɪsᴛʀᴇ sᴜ ɢʀᴜᴘᴏ*
-*[💡]  ᴘʀᴏᴛᴇᴊᴀ sᴜ ɢʀᴜᴘᴏ*
-*[💡]  ᴠᴇᴜʟᴠᴀ sᴜ ɢʀᴜᴘᴏ ᴍᴀs ᴀᴄᴛɪᴠᴏ*
-
-  𝙋𝙍𝙀𝘾𝙄𝙊𝙎 𝙋𝘼𝙍𝘼 𝙀𝙇 𝘼𝙇𝙌𝙐𝙄𝙇𝙀𝙍 𝘿𝙀𝙇 𝘽𝙊𝙏
-
-*┠💵⃟ꦿ〢* ᴘʟᴀɴ ǫᴜɪɴᴄᴇɴᴀʟ (15 dias): USD$ 1,50
-    
-*┠💵⃟ꦿ〢* ᴘʟᴀɴ ᴍᴇɴsᴜᴀʟ (30 dias): USD$ 2,90 ⭐(ᴍᴀs ᴘᴏᴘᴜʟᴀʀ)
-
-*┠💵⃟ꦿ〢* ᴘʟᴀɴ sᴇᴍᴇsᴛʀᴀʟ (180 dias): USD$ 13,90
-
-*┠💵⃟ꦿ〢* ᴘʟᴀɴ ᴀɴᴜᴀʟ (360 dias): USD$ 28,90
-
-*┠💵⃟ꦿ〢* ʙᴏᴛ ᴘᴇʀᴢᴏɴᴀʟɪᴢᴀᴅᴏ (30 dias): USD$ 5,90 ⭐(ᴘᴏᴘᴜʟᴀʀ)
-
-
-╚═════❖•ೋ° 🌟 °ೋ•❖═════╝
-
-*__________🔒 𝙋𝙍𝙊𝙏𝙀𝘾𝘾𝙄𝙊𝙉𝙀𝙎 🔒__________*
-
-*[🔐] ANTI-LINK*
-*[🔐] ANTI-FAKE*
-*[🔐] ANTI-CONTACTO*
-*[🔐] ANTI-LOCALIZACION*
-*[🔐] ANTI-DOCUMENTO*
-*[🔐] ANTI-VIDEO*
-*[🔐] ANTI-IMAGEN*
-*[🔐] ANTI-AUDIO*
-*[🔐] ANTI-VIEWONCE*
-
-*_________🔧 𝙍𝙀𝘾𝙐𝙍𝙎𝙊𝙎 🔧__________*
-*[🛠️] ᴄʀᴇᴀʀ sᴛɪᴄᴋᴇʀs*
-*[🛠️] ᴅᴇsᴄᴀʀɢᴀʀ ᴍᴜsɪᴄᴀs*
-*[🛠️] ᴅᴇsᴄᴀʀɢᴀʀ ᴠɪᴅᴇᴏs*
-*[🛠️] ᴀʙʀɪʀ ʏ ᴄᴇʀʀᴀʀ ɢʀᴜᴘᴏ ᴄᴏɴ ᴛɪᴇᴍᴘᴏ*
-*[🛠️] ʙᴀɴ ʏ ᴋɪᴄᴋ*
-*[🛠️] ᴊᴜᴇɢᴏs*
-*[🛠️] ᴄᴏᴍᴀɴᴅᴏs +🔞*
-
-
 *_________👑 𝘾𝙊𝙉𝙏𝙍𝘼𝙏𝙀 👑__________*
 [🔥] *Puedes contratar el bot directamente desde nuestra pagina web oficial*👇
 [💬] https://www.youtube.com/@JADTechOficial/`);
@@ -879,6 +889,31 @@ case 'serbot':
         enviar("Error al procesar el comando.");
     }
 break;
+
+//RECLUWELCOM PARA FICHA DEL CLAN
+case 'recluwelcom':
+case 'reclu':
+case 'ficha':
+if (!isGroup) return 
+if (args.length < 1) return enviar('「 𝟏 𝐏𝐚𝐫𝐚 𝐀𝐜𝐭𝐢𝐯𝐚𝐫 𝐲 𝟎 𝐏𝐚𝐫𝐚 𝐃𝐞𝐬𝐚𝐜𝐭𝐢𝐯𝐚𝐫 」 ')
+if (!isGroupAdmins) return enviar(respuesta.admin)
+if (!isBotGroupAdmins) return enviar('El bot necesita ser administrador')
+
+if (Number(args[0]) === 1) {
+    if (isreclu) return enviar('「 ✅ 𝐋𝐚 𝐅𝐢𝐜𝐡𝐚 𝐃𝐞 𝐑𝐞𝐜𝐥𝐮𝐭𝐚𝐦𝐢𝐞𝐧𝐭𝐨 𝐘𝐚 𝐄𝐬𝐭𝐚 𝐀𝐜𝐭𝐢𝐯𝐚𝐝𝐚 」 ')
+    recluwelcom.push(from)
+    fs.writeFileSync('./settings/Grupo/Json/recluwelcom.json', JSON.stringify(recluwelcom))
+    enviar('「 ✅ 𝐀𝐜𝐭𝐢𝐯𝐚𝐝𝐨 𝐄𝐱𝐢𝐭𝐨𝐬𝐚𝐦𝐞𝐧𝐭𝐞 」')
+} else if (Number(args[0]) === 0) {
+    if (!isreclu) return enviar('「 ❌ 𝐋𝐚 𝐅𝐢𝐜𝐡𝐚 𝐍𝐨 𝐄𝐬𝐭𝐚 𝐀𝐜𝐭𝐢𝐯𝐚𝐝𝐚 」')
+    // corregimos eliminación del grupo (usando filter para evitar error con splice)
+    recluwelcom = recluwelcom.filter(gid => gid !== from)
+    fs.writeFileSync('./settings/Grupo/Json/recluwelcom.json', JSON.stringify(recluwelcom))
+    enviar('❌ 𝐃𝐞𝐬𝐚𝐜𝐭𝐢𝐯𝐚𝐝𝐨 𝐄𝐱𝐢𝐭𝐨𝐬𝐚𝐦𝐞𝐧𝐭𝐞 ')
+} else {
+    enviar('「 𝟏 𝐏𝐚𝐫𝐚 𝐀𝐜𝐭𝐢𝐯𝐚𝐫 𝐲 𝟎 𝐏𝐚𝐫𝐚 𝐃𝐞𝐬𝐚𝐜𝐭𝐢𝐯𝐚𝐫 」')
+}
+break
 
 
 //AJUSTES DEL GRUPO
