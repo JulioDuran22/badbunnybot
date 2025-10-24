@@ -103,7 +103,7 @@ if (horap >= '01' && horap <= '05') {
  const { creador, owner, Bot, JpgBot, API_KEY_NAUFRA: API_KEY_FROM_JSON } = require("./settings/settings.json");
 
     
-const prefixo = ['!','#','/'];// @ Prefijos
+const prefixo = ['$','%'];// @ Prefijos
 
 
 
@@ -232,9 +232,7 @@ sock.ev.on("group-participants.update", async (anu) => {
 
         // Enviar como texto (mencionando a la persona)
         await sock.sendMessage(anu.id, {
-          image: { 
-            url: "https://i.pinimg.com/736x/96/41/28/964128e25a7c5255f1a899ed2d4c419f.jpg" // <-- reemplaza por tu URL
-          },
+          image: { url: "https://i.pinimg.com/736x/96/41/28/964128e25a7c5255f1a899ed2d4c419f.jpg" },
           text: ficha,
           mentions: [jid],
         });
@@ -282,7 +280,7 @@ const sol = `
 `
 
 await sock.sendMessage(anu.id, {
-  image: { url: "" },
+  image: { url: "https://i.pinimg.com/736x/96/41/28/964128e25a7c5255f1a899ed2d4c419f.jpg" },
   caption: sol,
   mentions: [num]  // 👈 Aquí haces la mención real
 })
@@ -607,7 +605,7 @@ const runtime = function(seconds) {
   registro: `
 ╔════◇◆◇════╗
 💬 ❝ 𝑷𝒓𝒊𝒎𝒆𝒓𝒐 𝒅𝒆𝒃𝒆𝒔 𝒓𝒆𝒈𝒊𝒔𝒕𝒓𝒂𝒓𝒕𝒆 🤔 ¡𝑬𝒔 𝒇𝒂𝒄𝒊𝒍! 😄 ❞
-💬 ❝ 𝑬𝒔𝒄𝒓𝒊𝒃𝒆:  /𝒓𝒆𝒈 ❞
+💬 ❝ 𝑬𝒔𝒄𝒓𝒊𝒃𝒆:  $𝒓𝒆𝒈 ❞
 ╚════◇◆◇════╝
 `,
 
@@ -828,68 +826,6 @@ sock.sendMessage(from, { image: { url: JpgBot }, caption: botinfo }, { quoted: i
 }
 break 
 
-case 'botcompleto':
-case 'bot':
-enviar(`💫 ¿𝙌𝙪𝙞𝙚𝙧𝙚𝙨 𝙪𝙣 𝙗𝙤𝙩 𝙘𝙤𝙢𝙥𝙡𝙚𝙩𝙤 𝙘𝙤𝙣 𝙨𝙪𝙥𝙚𝙧 𝙁𝙪𝙣𝙘𝙞𝙤𝙣𝙚𝙨? 🤖
-
-*_________👑 𝘾𝙊𝙉𝙏𝙍𝘼𝙏𝙀 👑__________*
-[🔥] *Puedes contratar el bot directamente desde nuestra pagina web oficial*👇
-[💬] https://www.youtube.com/@JADTechOficial/`);
-break
-
-case 'grupos':
-case 'grupo':
-enviar(`🧩 𝙂𝙍𝙐𝙋𝙊 𝙊𝙁𝙄𝘾𝙄𝘼𝙇 𝙋𝘼𝙍𝘼 𝙐𝙎𝘼𝙍 𝙐𝙉 𝘽𝙊𝙏 𝘼𝘾𝙏𝙄𝙑𝙊 24/7 👇
-
-➫Modulo en desarrollo`);
-break
-
-case 'serdueño':
-case 'sercreador':
-case 'owner':
-case 'serowner':
-enviar(`*🧩 Canal del creador 👇*
-
-➫https://www.youtube.com/@JADTechOficial`);
-break
-
-case 'canal':
-case 'canales':
-enviar(`𝘾𝙖𝙣𝙖𝙡𝙚𝙨 𝙤𝙛𝙞𝙘𝙞𝙖𝙡𝙚𝙨 𝙥𝙖𝙧𝙖 𝙧𝙚𝙘𝙞𝙗𝙞𝙧:
-🌐𝙉𝙤𝙫𝙚𝙙𝙖𝙙𝙚𝙨 
-🌐𝙎𝙤𝙧𝙩𝙚𝙤𝙨
-🌐𝙄𝙣𝙛𝙤𝙧𝙢𝙖𝙘𝙞𝙤𝙣 
-🌐𝘼𝙘𝙩𝙪𝙖𝙡𝙞𝙯𝙖𝙘𝙞𝙤𝙣𝙚𝙨 𝙨𝙤𝙗𝙧𝙚 𝙚𝙡 𝙗𝙤𝙩
-
-*➫ YouTube* 
-https://www.youtube.com/@JADTechOficial
-
-*➫ Instagram*
-https://www.instagram.com/julio_duran_22?igsh=NG5vbHUzbWptZTU=
-
-*➫ Tik tok*
-https://www.tiktok.com/@sethgx9?_t=ZS-90nFtDRoNjJ&_r=1
-`)
-break
-
-
-
-
-case 'serbot':
-    try {
-        const moneybot = `𝗣𝗲𝗻𝘀𝗮𝘀𝘁𝗲 𝗾𝘂𝗲 𝘁𝗲 𝗴𝗲𝗻𝗲𝗿𝗮𝗿𝗶𝗮 𝗲𝗹 𝗖𝗼𝗱𝗶𝗴𝗼 𝗤𝗥, ¿𝗩𝗲𝗿𝗱𝗮𝗱? 😂
-
-𝗟𝗮𝗺𝗲𝗻𝘁𝗮𝗯𝗹𝗲𝗺𝗲𝗻𝘁𝗲, *𝗲𝗻 𝗲𝘀𝘁𝗲 𝗯𝗼𝘁 𝗻𝗼 𝗽𝘂𝗲𝗱𝗲𝘀 𝘀𝗲𝗿 𝘀𝘂𝗯 𝗯𝗼𝘁*`;
-
-        // Enviar el mensaje final
-        await enviar(moneybot);
-
-    } catch (e) {
-        console.error(e);
-        enviar("Error al procesar el comando.");
-    }
-break;
-
 //RECLUWELCOM PARA FICHA DEL CLAN
 case 'recluwelcom':
 case 'reclu':
@@ -968,6 +904,35 @@ case 'unbangp':{
 }
 break
 
+// CERRAR GRUPO (solo admins pueden hablar)
+case 'cerrar':
+case 'close':
+  if (!isGroup) return
+  if (!isGroupAdmins) return enviar(respuesta.admin)
+  if (!isBotGroupAdmins) return enviar('El bot necesita ser administrador')
+  try {
+    await sock.groupSettingUpdate(from, 'announcement') // 🔒 solo admins envían
+    enviar('🔒 Grupo *cerrado*: ahora solo los administradores pueden enviar mensajes.')
+  } catch (e) {
+    console.log('Error al cerrar grupo:', e)
+    enviar('❌ No pude cerrar el grupo. Inténtalo de nuevo.')
+  }
+break
+
+// ABRIR GRUPO (todos pueden hablar)
+case 'abrir':
+case 'open':
+  if (!isGroup) return
+  if (!isGroupAdmins) return enviar(respuesta.admin)
+  if (!isBotGroupAdmins) return enviar('El bot necesita ser administrador')
+  try {
+    await sock.groupSettingUpdate(from, 'not_announcement') // 🔓 todos envían
+    enviar('🔓 Grupo *abierto*: todos los miembros pueden enviar mensajes.')
+  } catch (e) {
+    console.log('Error al abrir grupo:', e)
+    enviar('❌ No pude abrir el grupo. Inténtalo de nuevo.')
+  }
+break
 
 
 case 'todos':
@@ -985,7 +950,7 @@ teks += ` ➫[${nu.toString()}] @${mem.id.split('@')[0]}\n`
 members_id.push(mem.id)
 }
 mentions(`
-🗣️💬 ❝¡𝑳𝑳𝒂𝒎𝒂𝒅𝒂 𝒂 𝒕𝒐𝒅𝒐 𝑬𝒍 𝑴𝒖𝒏𝒅𝒐!❞ \n\n➫ ${teks}
+🗣️💬 ❝¡𝑳𝑳𝒂𝒎𝒂𝒅𝒂 𝒂 𝒕𝒐𝒅𝒐 𝑬𝒍 𝑴𝒖𝒏𝒅𝒐!❞ \n\n🧸 ${teks}
 `, members_id, true)
 break
 
@@ -1126,7 +1091,7 @@ var RSM = info.message?.extendedTextMessage?.contextInfo?.quotedMessage
 var boij2 = RSM?.imageMessage || info.message?.imageMessage || RSM?.viewOnceMessageV2?.message?.imageMessage || info.message?.viewOnceMessageV2?.message?.imageMessage || info.message?.viewOnceMessage?.message?.imageMessage || RSM?.viewOnceMessage?.message?.imageMessage
 var boij = RSM?.videoMessage || info.message?.videoMessage || RSM?.viewOnceMessageV2?.message?.videoMessage || info.message?.viewOnceMessageV2?.message?.videoMessage || info.message?.viewOnceMessage?.message?.videoMessage || RSM?.viewOnceMessage?.message?.videoMessage
 if(boij2){
-enviar(`Creando tu sticker supere un poco ❤️`)
+enviar(`Creando tu sticker espere un poco ❤️`)
 var pack = `
 👑 Dueño 👑
  ✅SETHGX9

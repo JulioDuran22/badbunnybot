@@ -21,19 +21,17 @@ return `
  ❱➢  〄recluwelcom 1/0
  ❱➢  〄antilink 1/0      
  ❱➢  〄modoadmin 1/0
+ ❱➢  〄cerrar/abrir (grupo) 
  ❱➢  〄todos
  ❱➢  〄anuncio
  ❱➢  〄ban
  ❱➢  〄kick
  ❱➢  〄notify
- ❱➢  〄rankrep
- ❱➢  〄rankcoins
- ❱➢  〄ranknivel
  
 ╭
     ❍ 𝐌𝐄𝐍𝐔 𝐂𝐑𝐄𝐀𝐃𝐎𝐑  ❐
 ╰  
- ❱➢  〄sercreador
+
  ❱➢  〄antiprivado            
  ❱➢  〄revelarvisu
  ❱➢  〄reiniciar
@@ -56,10 +54,6 @@ return `
 ╰
  ❱➢  〄ping
  ❱➢  〄perfil
- ❱➢  〄botcompleto        
- ❱➢  〄grupos
- ❱➢  〄canales 
- ❱➢  〄serbot 
                   
 ╭
    ❍ 𝐌𝐄𝐍𝐔 𝐅𝐈𝐆𝐔𝐒  ❐
